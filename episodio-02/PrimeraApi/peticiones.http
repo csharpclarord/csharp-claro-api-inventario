@@ -1,0 +1,35 @@
+### 200: ver que la API responde
+GET http://127.0.0.1:5077/
+
+### 200: listar productos
+GET http://127.0.0.1:5077/productos
+
+### 200: pedir un producto que existe
+GET http://127.0.0.1:5077/productos/1
+
+### 404: pedir un producto que no existe
+GET http://127.0.0.1:5077/productos/99
+
+### 404: la ruta no coincide (letras donde va un número)
+GET http://127.0.0.1:5077/productos/abc
+
+### 201: crear un producto
+POST http://127.0.0.1:5077/productos
+Content-Type: application/json
+
+{ "nombre": "Monitor", "stock": 4 }
+
+### 400: nombre vacío
+POST http://127.0.0.1:5077/productos
+Content-Type: application/json
+
+{ "nombre": "", "stock": 4 }
+
+### 400: JSON mal escrito (lo rechaza ASP.NET solo)
+POST http://127.0.0.1:5077/productos
+Content-Type: application/json
+
+{ "nombre": "Monitor", "stock": 4
+
+### 500: fallo del servidor a propósito
+GET http://127.0.0.1:5077/fallo
